@@ -58,8 +58,7 @@
     lines.push('');
     lines.push('Passenger: ' + val('bkFullName'));
     lines.push('Phone: ' + val('bkPhone'));
-    var email = val('bkEmail');
-    if (email) lines.push('Email: ' + email);
+    lines.push('ID/Passport: ' + val('bkIdPass'));
     var bag = document.getElementById('bkBaggage').value;
     if (bag) lines.push('Extra baggage: ' + bag);
     var pay = document.getElementById('bkPayment').value;
@@ -82,7 +81,7 @@
       '<div><dt>Passengers</dt><dd>' + journey.pax + '</dd></div>' +
       '<div><dt>Name</dt><dd>' + val('bkFullName') + '</dd></div>' +
       '<div><dt>Phone</dt><dd>' + val('bkPhone') + '</dd></div>' +
-      (val('bkEmail') ? '<div><dt>Email</dt><dd>' + val('bkEmail') + '</dd></div>' : '') +
+      '<div><dt>ID / Passport</dt><dd>' + val('bkIdPass') + '</dd></div>' +
       (val('bkBaggage') ? '<div><dt>Extra baggage</dt><dd>' + val('bkBaggage') + '</dd></div>' : '') +
       '<div><dt>Payment preference</dt><dd>' + (val('bkPayment') || 'To be confirmed') + '</dd></div>' +
       (val('bkNotes') ? '<div><dt>Notes</dt><dd>' + val('bkNotes') + '</dd></div>' : '') +
@@ -92,8 +91,8 @@
 
   document.getElementById('bkToReview').addEventListener('click', function () {
     var err = document.getElementById('bkError');
-    if (!val('bkFullName') || !val('bkPhone')) {
-      err.textContent = 'Please enter the passenger’s full name and phone number.';
+    if (!val('bkFullName') || !val('bkPhone') || !val('bkIdPass')) {
+      err.textContent = 'Please enter the passenger’s full name, phone number and ID/passport number.';
       err.hidden = false;
       return;
     }
