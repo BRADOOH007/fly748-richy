@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fly748-richy.pages.dev/sitemap.xml

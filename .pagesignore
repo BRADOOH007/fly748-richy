@@ -1,0 +1,8 @@
+.git/
+.gitignore
+.wrangler/
+scripts/
+README.md
+wrangler.toml
+node_modules/
+__pycache__/
